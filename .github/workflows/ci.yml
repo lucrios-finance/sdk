@@ -26,3 +26,24 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # `dist` is not in the repository: a GitHub install only works if `prepare`
+  # builds it on the user's machine.
+  install-from-github:
+    name: Install from GitHub
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install this commit in an empty project
+        env:
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+        run: |
+          npm init -y
+          npm install "git+https://github.com/${REPO}.git#${SHA}" viem
+      - name: Import it both ways
+        run: |
+          node --input-type=module -e 'import { ContractTransactions } from "@lucrios/sdk"; if (typeof ContractTransactions !== "function") process.exit(1)'
+          node -e 'if (typeof require("@lucrios/sdk").ContractTransactions !== "function") process.exit(1)'

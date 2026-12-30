@@ -3,9 +3,21 @@
 TypeScript SDK for the Lucrios trading bots: market data, bot instances, signed
 orders and the on-chain transactions an instance needs.
 
+Until the first npm release, install it from GitHub (it builds on install):
+
+```bash
+npm install github:lucrios-finance/sdk viem
+```
+
+Once it is on npm:
+
 ```bash
 npm install @lucrios/sdk viem
 ```
+
+Both install the same package under the same name, so your imports do not
+change when you switch. GitHub gives you the latest code on `main`; npm gives
+you the latest release.
 
 `viem` is a peer dependency. The SDK works in browsers and in Node 18+.
 
