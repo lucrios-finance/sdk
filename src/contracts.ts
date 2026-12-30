@@ -81,10 +81,6 @@ export function vaultAddress(executor: Address, vaultImplementation: Address, to
   });
 }
 
-function partner(feeRecipient: Address | undefined): Address {
-  return feeRecipient ?? zeroAddress;
-}
-
 /**
  * Builders for every on-chain action of an instance owner. Each one returns
  * an {@link UnsignedTransaction}; nothing here talks to the network.
@@ -102,24 +98,23 @@ export class ContractTransactions {
    * mint price (read `ethMintPrice()` on the NFT contract). The price may be
    * set in dollars and follow ETH between the read and the inclusion, so
    * send a small margin: any excess is refunded by the contract.
-   * `feeRecipient` attributes the mint to a partner.
    */
-  mint(price: bigint, feeRecipient?: Address): UnsignedTransaction {
+  mint(price: bigint): UnsignedTransaction {
     return {
       to: this.addresses.nft,
-      data: encodeFunctionData({ abi: botInstanceNftAbi, functionName: "mint", args: [partner(feeRecipient)] }),
+      data: encodeFunctionData({ abi: botInstanceNftAbi, functionName: "mint" }),
       value: price,
     };
   }
 
   /** Tops up the credits of an instance with ETH. Anyone can top up any instance. */
-  topUp(tokenId: bigint, amount: bigint, feeRecipient?: Address): UnsignedTransaction {
+  topUp(tokenId: bigint, amount: bigint): UnsignedTransaction {
     return {
       to: this.addresses.nft,
       data: encodeFunctionData({
         abi: botInstanceNftAbi,
         functionName: "topUp",
-        args: [tokenId, partner(feeRecipient)],
+        args: [tokenId],
       }),
       value: amount,
     };
@@ -165,12 +160,13 @@ export class ContractTransactions {
   }
 
   /**
-   * Chooses one address that may trade this instance besides the Lucrios
-   * operator — your own system, for instance. It opens and closes positions
-   * from the vault under the same on-chain limits, pays its own gas and always
-   * pays the full volume fee. While a signer is set, the Lucrios engine stops
-   * trading the instance. `null` revokes. A buyer of the NFT does not inherit
-   * the signer.
+   * Chooses one address that trades this instance in place of the Lucrios
+   * operator, which loses access until the signer is revoked. The signer opens
+   * and closes positions from the vault under the same on-chain limits, pays
+   * its own gas and keeps the whole trade fee, fixed at 0.5% (or zero, if it
+   * asks for zero). It earns on every trade and the cap per trade does not
+   * limit how many it makes, so choose one you trust. `null` revokes. A buyer
+   * of the NFT does not inherit the signer.
    */
   setSigner(tokenId: bigint, signer: Address | null): UnsignedTransaction {
     return this.executorCall(
@@ -199,14 +195,14 @@ export class ContractTransactions {
     );
   }
 
-  /** Withdraws the fees accrued to the caller (partners) from the executor, in `token`. */
+  /** Withdraws the trade fees accrued to the caller (a signer, or the treasury) from the executor, in `token`. */
   withdrawFees(token: Address): UnsignedTransaction {
     return this.executorCall(encodeFunctionData({ abi: tradeExecutorAbi, functionName: "withdraw", args: [token] }));
   }
 
   /**
-   * Withdraws the mint and top-up revenue accrued to the caller (partners) from
-   * the NFT contract. `token` defaults to ETH.
+   * Withdraws the mint and top-up revenue accrued to the caller (the treasury)
+   * from the NFT contract. `token` defaults to ETH.
    */
   withdrawRevenue(token: Address = zeroAddress): UnsignedTransaction {
     return {
