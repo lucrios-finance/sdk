@@ -12,7 +12,7 @@ import {
 
 const nft = "0x1111111111111111111111111111111111111111";
 const executor = "0x2222222222222222222222222222222222222222";
-const partner = "0x3333333333333333333333333333333333333333";
+const other = "0x3333333333333333333333333333333333333333";
 const pool = "0x4444444444444444444444444444444444444444";
 const token = "0x5555555555555555555555555555555555555555";
 
@@ -44,27 +44,25 @@ describe("vaultAddress", () => {
 });
 
 describe("ContractTransactions", () => {
-  it("mint sends the price to the NFT contract, with or without a partner", () => {
+  it("mint sends the price to the NFT contract, without arguments", () => {
     const direct = txs.mint(80_000_000_000_000_000n);
-    const viaPartner = txs.mint(80_000_000_000_000_000n, partner);
 
     expect(direct.to).toBe(nft);
     expect(direct.value).toBe(80_000_000_000_000_000n);
     expect(decodeFunctionData({ abi: botInstanceNftAbi, data: direct.data })).toEqual({
       functionName: "mint",
-      args: [zeroAddress],
+      args: undefined,
     });
-    expect(decodeFunctionData({ abi: botInstanceNftAbi, data: viaPartner.data }).args).toEqual([partner]);
   });
 
-  it("topUp carries the instance, the amount and the partner", () => {
-    const tx = txs.topUp(7n, 10n ** 16n, partner);
+  it("topUp carries the instance and the amount", () => {
+    const tx = txs.topUp(7n, 10n ** 16n);
 
     expect(tx.to).toBe(nft);
     expect(tx.value).toBe(10n ** 16n);
     expect(decodeFunctionData({ abi: botInstanceNftAbi, data: tx.data })).toEqual({
       functionName: "topUp",
-      args: [7n, partner],
+      args: [7n],
     });
   });
 
@@ -78,7 +76,7 @@ describe("ContractTransactions", () => {
         args: [7n, 0n, true, true],
       },
       { tx: txs.setMarketAllowed(7n, pool, true), functionName: "setMarketAllowed", args: [7n, pool, true] },
-      { tx: txs.setSigner(7n, partner), functionName: "setSigner", args: [7n, partner] },
+      { tx: txs.setSigner(7n, other), functionName: "setSigner", args: [7n, other] },
       { tx: txs.setSigner(7n, null), functionName: "setSigner", args: [7n, zeroAddress] },
       { tx: txs.dropPosition(7n, pool), functionName: "dropPosition", args: [7n, pool] },
       { tx: txs.dropRange(7n, 42n), functionName: "dropRange", args: [7n, 42n] },
@@ -112,7 +110,7 @@ describe("ContractTransactions", () => {
       { tx: vault.withdraw(token), functionName: "withdraw", args: [token, maxUint256] },
       { tx: vault.withdraw(token, 5n), functionName: "withdraw", args: [token, 5n] },
       { tx: vault.withdrawNative(), functionName: "withdrawNative", args: [maxUint256] },
-      { tx: vault.withdrawNft(partner, 42n), functionName: "withdrawNft", args: [partner, 42n] },
+      { tx: vault.withdrawNft(other, 42n), functionName: "withdrawNft", args: [other, 42n] },
     ];
 
     for (const { tx, functionName, args } of cases) {

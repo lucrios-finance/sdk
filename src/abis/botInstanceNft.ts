@@ -28,19 +28,6 @@ export const botInstanceNftAbi = [
   },
   {
     "type": "function",
-    "name": "BPS",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
     "name": "ETH",
     "inputs": [],
     "outputs": [
@@ -48,19 +35,6 @@ export const botInstanceNftAbi = [
         "name": "",
         "type": "address",
         "internalType": "address"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
-    "name": "MAX_PARTNER_SHARE_BPS",
-    "inputs": [],
-    "outputs": [
-      {
-        "name": "",
-        "type": "uint256",
-        "internalType": "uint256"
       }
     ],
     "stateMutability": "view"
@@ -231,13 +205,7 @@ export const botInstanceNftAbi = [
   {
     "type": "function",
     "name": "mint",
-    "inputs": [
-      {
-        "name": "feeRecipient",
-        "type": "address",
-        "internalType": "address"
-      }
-    ],
+    "inputs": [],
     "outputs": [
       {
         "name": "tokenId",
@@ -271,11 +239,6 @@ export const botInstanceNftAbi = [
     "inputs": [
       {
         "name": "token",
-        "type": "address",
-        "internalType": "address"
-      },
-      {
-        "name": "feeRecipient",
         "type": "address",
         "internalType": "address"
       }
@@ -356,44 +319,6 @@ export const botInstanceNftAbi = [
         "name": "",
         "type": "address",
         "internalType": "address"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
-    "name": "partnerMintShareBps",
-    "inputs": [
-      {
-        "name": "partner",
-        "type": "address",
-        "internalType": "address"
-      }
-    ],
-    "outputs": [
-      {
-        "name": "",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
-    "stateMutability": "view"
-  },
-  {
-    "type": "function",
-    "name": "partnerTopUpShareBps",
-    "inputs": [
-      {
-        "name": "partner",
-        "type": "address",
-        "internalType": "address"
-      }
-    ],
-    "outputs": [
-      {
-        "name": "",
-        "type": "uint256",
-        "internalType": "uint256"
       }
     ],
     "stateMutability": "view"
@@ -548,29 +473,6 @@ export const botInstanceNftAbi = [
       },
       {
         "name": "newGasFloatTarget",
-        "type": "uint256",
-        "internalType": "uint256"
-      }
-    ],
-    "outputs": [],
-    "stateMutability": "nonpayable"
-  },
-  {
-    "type": "function",
-    "name": "setPartnerShares",
-    "inputs": [
-      {
-        "name": "partner",
-        "type": "address",
-        "internalType": "address"
-      },
-      {
-        "name": "mintShareBps",
-        "type": "uint256",
-        "internalType": "uint256"
-      },
-      {
-        "name": "topUpShareBps",
         "type": "uint256",
         "internalType": "uint256"
       }
@@ -736,11 +638,6 @@ export const botInstanceNftAbi = [
         "name": "tokenId",
         "type": "uint256",
         "internalType": "uint256"
-      },
-      {
-        "name": "feeRecipient",
-        "type": "address",
-        "internalType": "address"
       }
     ],
     "outputs": [],
@@ -764,11 +661,6 @@ export const botInstanceNftAbi = [
         "name": "amount",
         "type": "uint256",
         "internalType": "uint256"
-      },
-      {
-        "name": "feeRecipient",
-        "type": "address",
-        "internalType": "address"
       }
     ],
     "outputs": [],
@@ -1010,12 +902,6 @@ export const botInstanceNftAbi = [
         "internalType": "address"
       },
       {
-        "name": "feeRecipient",
-        "type": "address",
-        "indexed": true,
-        "internalType": "address"
-      },
-      {
         "name": "token",
         "type": "address",
         "indexed": false,
@@ -1102,31 +988,6 @@ export const botInstanceNftAbi = [
   },
   {
     "type": "event",
-    "name": "PartnerSharesSet",
-    "inputs": [
-      {
-        "name": "partner",
-        "type": "address",
-        "indexed": true,
-        "internalType": "address"
-      },
-      {
-        "name": "mintShareBps",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      },
-      {
-        "name": "topUpShareBps",
-        "type": "uint256",
-        "indexed": false,
-        "internalType": "uint256"
-      }
-    ],
-    "anonymous": false
-  },
-  {
-    "type": "event",
     "name": "PaymentTokenSet",
     "inputs": [
       {
@@ -1162,12 +1023,6 @@ export const botInstanceNftAbi = [
       },
       {
         "name": "payer",
-        "type": "address",
-        "indexed": true,
-        "internalType": "address"
-      },
-      {
-        "name": "feeRecipient",
         "type": "address",
         "indexed": true,
         "internalType": "address"
@@ -1497,17 +1352,6 @@ export const botInstanceNftAbi = [
         "name": "token",
         "type": "address",
         "internalType": "address"
-      }
-    ]
-  },
-  {
-    "type": "error",
-    "name": "ShareTooHigh",
-    "inputs": [
-      {
-        "name": "bps",
-        "type": "uint256",
-        "internalType": "uint256"
       }
     ]
   },
