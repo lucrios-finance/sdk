@@ -55,17 +55,6 @@ describe("ContractTransactions", () => {
     });
   });
 
-  it("topUp carries the instance and the amount", () => {
-    const tx = txs.topUp(7n, 10n ** 16n);
-
-    expect(tx.to).toBe(nft);
-    expect(tx.value).toBe(10n ** 16n);
-    expect(decodeFunctionData({ abi: botInstanceNftAbi, data: tx.data })).toEqual({
-      functionName: "topUp",
-      args: [7n],
-    });
-  });
-
   it("owner settings go to the executor without value", () => {
     const cases = [
       { tx: txs.createVault(7n), functionName: "createVault", args: [7n] },

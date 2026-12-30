@@ -107,19 +107,6 @@ export class ContractTransactions {
     };
   }
 
-  /** Tops up the credits of an instance with ETH. Anyone can top up any instance. */
-  topUp(tokenId: bigint, amount: bigint): UnsignedTransaction {
-    return {
-      to: this.addresses.nft,
-      data: encodeFunctionData({
-        abi: botInstanceNftAbi,
-        functionName: "topUp",
-        args: [tokenId],
-      }),
-      value: amount,
-    };
-  }
-
   /**
    * Creates the vault of an instance. Optional: the executor creates it on the
    * first trade, and funds can be sent to {@link vaultAddress} before that.
@@ -201,7 +188,7 @@ export class ContractTransactions {
   }
 
   /**
-   * Withdraws the mint and top-up revenue accrued to the caller (the treasury)
+   * Withdraws the mint revenue accrued to the caller (the treasury)
    * from the NFT contract. `token` defaults to ETH.
    */
   withdrawRevenue(token: Address = zeroAddress): UnsignedTransaction {

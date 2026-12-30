@@ -31,7 +31,7 @@ you the latest release.
 | `DataClient` | list markets and read OHLC candles |
 | `BotsClient` | log in with a wallet, configure an instance, read positions, credits and the test-mode statement, delegate an agent key, send orders |
 | `signOrder`, `orderTypedData` | sign an order (EIP-712) with any wallet |
-| `ContractTransactions` | build the unsigned transactions for mint, top-up, the vault (deposit, withdraw), limits and allowed markets |
+| `ContractTransactions` | build the unsigned transactions for mint, the vault (deposit, withdraw), limits and allowed markets |
 | `vaultAddress` | the address of an instance's vault, without a network call |
 | `decisionHash` | check that an on-chain trade matches the published decision of the agent |
 | `signerFromAccount`, `signerFromWalletClient` | adapt a viem account or wallet client |
@@ -179,7 +179,7 @@ try {
   await bots.placeOrder(signer, intent);
 } catch (error) {
   if (error instanceof ApiError && error.isInsufficientCredits) {
-    // Not retryable: top up the instance first (ContractTransactions.topUp).
+    // Not retryable: add credits in the app first (app.lucrios.finance/buy).
     console.log("balance:", error.details.balance_eth, "ETH");
   } else {
     throw error;
